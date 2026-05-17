@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Roadmap — AI/ML Interview Prep</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --surface2: #12121c;
+    --border: rgba(99,102,241,0.15);
+    --border2: rgba(99,102,241,0.08);
+    --neon: #6366f1;
+    --neon2: #a78bfa;
+    --neon3: #34d399;
+    --neon4: #f472b6;
+    --neon5: #fb923c;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --muted2: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+  /* LOADER */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+    transition: opacity 0.6s ease;
+  }
+  #loader.fade { opacity: 0; pointer-events: none; }
+  .loader-ring {
+    width: 60px; height: 60px;
+    border: 2px solid var(--border);
+    border-top-color: var(--neon);
+    border-right-color: var(--neon2);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loader-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  /* AURORA BG */
+  .aurora {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.04;
+    animation: floatBlob 20s ease-in-out infinite;
+  }
+  .blob1 { width: 600px; height: 600px; background: var(--neon); top: -200px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 500px; height: 500px; background: var(--neon2); bottom: -100px; right: -100px; animation-delay: -7s; }
+  .blob3 { width: 400px; height: 400px; background: var(--neon3); top: 50%; left: 50%; animation-delay: -14s; }
+  @keyframes floatBlob {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(40px,-60px) scale(1.1); }
+    66% { transform: translate(-30px,40px) scale(0.95); }
+  }
+
+  /* LAYOUT */
+  #app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 260px; height: 100vh;
+    background: rgba(13,13,20,0.95);
+    border-right: 1px solid var(--border2);
+    position: fixed; top: 0; left: 0; z-index: 100;
+    display: flex; flex-direction: column;
+    backdrop-filter: blur(20px);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .logo-mark {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .logo-title {
+    font-size: 16px; font-weight: 800;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sidebar-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 0; min-height: 0; }
+  .nav-section { padding: 8px 20px 4px; }
+  .nav-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 20px; cursor: pointer;
+    font-size: 13px; color: var(--muted2);
+    border-left: 2px solid transparent;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--text);
+    border-left-color: var(--neon);
+    background: rgba(99,102,241,0.06);
+  }
+  .nav-item .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted); flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .nav-item.active .dot, .nav-item:hover .dot { background: var(--neon); }
+  .nav-progress-mini {
+    margin-left: auto; font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--neon);
+  }
+  .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border2); }
+  .overall-bar { height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .overall-fill { height: 100%; background: linear-gradient(90deg, var(--neon), var(--neon2)); border-radius: 2px; transition: width 0.5s ease; }
+  .overall-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+  .overall-pct { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 6px; }
+
+  /* MAIN */
+  #main { margin-left: 260px; flex: 1; padding: 0 40px 80px; max-width: calc(100% - 260px); }
+
+  /* HEADER */
+  .page-header {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border2);
+    margin-bottom: 40px;
+  }
+  .header-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 3px; color: var(--neon);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .header-title { font-size: 38px; font-weight: 800; line-height: 1.1; }
+  .grad-text {
+    background: linear-gradient(135deg, #e2e8f0, var(--neon2), var(--neon));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-sub { font-size: 14px; color: var(--muted2); margin-top: 10px; max-width: 600px; line-height: 1.7; }
+
+  /* STATS ROW */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 12px; padding: 16px 18px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover { border-color: var(--border); transform: translateY(-2px); }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-card.c1::before { background: linear-gradient(90deg, var(--neon), var(--neon2)); }
+  .stat-card.c2::before { background: linear-gradient(90deg, var(--neon3), #059669); }
+  .stat-card.c3::before { background: linear-gradient(90deg, var(--neon4), #db2777); }
+  .stat-card.c4::before { background: linear-gradient(90deg, var(--neon5), #dc2626); }
+  .stat-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .stat-value { font-size: 26px; font-weight: 800; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .stat-card.c1 .stat-value { color: var(--neon2); }
+  .stat-card.c2 .stat-value { color: var(--neon3); }
+  .stat-card.c3 .stat-value { color: var(--neon4); }
+  .stat-card.c4 .stat-value { color: var(--neon5); }
+
+  /* READINESS METER */
+  .readiness-bar-container { margin-bottom: 32px; }
+  .readiness-card {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .readiness-label-block { min-width: 160px; }
+  .readiness-title { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .readiness-level { font-size: 18px; font-weight: 800; }
+  .readiness-track { flex: 1; min-width: 200px; }
+  .readiness-steps { display: flex; gap: 4px; }
+  .r-step {
+    flex: 1; height: 6px; border-radius: 3px;
+    background: var(--surface2); transition: background 0.5s ease;
+  }
+  .r-step.filled { background: linear-gradient(90deg, var(--neon), var(--neon2)); }
+  .r-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+  .r-lbl { font-size: 9px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); }
+
+  /* SECTION HEADERS */
+  .section-header { margin: 40px 0 20px; }
+  .section-month {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(99,102,241,0.08); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 14px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 2px; color: var(--neon); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: 24px; font-weight: 800; }
+  .section-desc { font-size: 13px; color: var(--muted2); margin-top: 6px; line-height: 1.6; }
+  .month-progress-bar { height: 2px; background: var(--surface2); border-radius: 1px; margin-top: 14px; overflow: hidden; }
+  .month-progress-fill { height: 100%; border-radius: 1px; transition: width 0.5s ease; }
+
+  /* TOPIC CARDS */
+  .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media(max-width:900px){ .topics-grid{grid-template-columns:1fr;} }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .topic-card:hover {
+    border-color: rgba(99,102,241,0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(99,102,241,0.08);
+  }
+  .topic-card-header {
+    padding: 16px 18px; cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .topic-check {
+    width: 20px; height: 20px; border-radius: 6px;
+    border: 1.5px solid var(--muted);
+    flex-shrink: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; position: relative; z-index: 10;
+  }
+  .topic-check.checked {
+    background: var(--neon); border-color: var(--neon);
+  }
+  .topic-check.checked::after {
+    content: '✓'; font-size: 11px; color: white; font-weight: 700;
+  }
+  .topic-info { flex: 1; min-width: 0; }
+  .topic-name { font-size: 14px; font-weight: 700; }
+  .topic-badges { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+  .badge-must { background: rgba(99,102,241,0.15); color: var(--neon2); border: 1px solid rgba(99,102,241,0.2); }
+  .badge-imp { background: rgba(52,211,153,0.12); color: var(--neon3); border: 1px solid rgba(52,211,153,0.2); }
+  .badge-opt { background: rgba(251,146,60,0.12); color: var(--neon5); border: 1px solid rgba(251,146,60,0.2); }
+  .badge-easy { background: rgba(52,211,153,0.1); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.15); }
+  .badge-med { background: rgba(251,146,60,0.1); color: #fed7aa; border: 1px solid rgba(251,146,60,0.15); }
+  .badge-hard { background: rgba(244,114,182,0.1); color: #fbcfe8; border: 1px solid rgba(244,114,182,0.15); }
+  .topic-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .freq-dots { display: flex; gap: 3px; }
+  .freq-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--surface2); }
+  .freq-dot.on { background: var(--neon3); }
+  .topic-duration {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted);
+  }
+  .expand-btn { color: var(--muted); font-size: 16px; transition: transform 0.3s; flex-shrink: 0; }
+  .topic-card.open .expand-btn { transform: rotate(180deg); }
+
+  /* TOPIC PROGRESS BAR */
+  .topic-prog-row { padding: 0 18px 12px; display: flex; align-items: center; gap: 10px; }
+  .topic-prog-track { flex: 1; height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .topic-prog-fill { height: 100%; background: linear-gradient(90deg, var(--neon), var(--neon2)); border-radius: 2px; transition: width 0.4s ease; }
+  .topic-prog-pct { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--neon); width: 32px; text-align: right; }
+
+  /* SUBTOPICS */
+  .subtopics { display: none; border-top: 1px solid var(--border2); }
+  .topic-card.open .subtopics { display: block; }
+  .subtopic-item {
+    padding: 12px 18px; border-bottom: 1px solid var(--border2);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .subtopic-item:last-child { border-bottom: 0; }
+  .sub-check {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1.5px solid var(--muted); flex-shrink: 0;
+    cursor: pointer; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; position: relative; z-index: 10;
+  }
+  .sub-check.checked { background: var(--neon3); border-color: var(--neon3); }
+  .sub-check.checked::after { content: '✓'; font-size: 9px; color: white; font-weight: 700; }
+  .sub-content { flex: 1; min-width: 0; }
+  .sub-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .sub-idea { font-size: 11px; color: var(--muted2); line-height: 1.5; margin-bottom: 6px; }
+  .sub-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sub-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+  .sub-complexity { display: flex; gap: 16px; margin-top: 4px; }
+  .complexity-item { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); }
+  .complexity-item span { color: var(--neon2); }
+  .lc-link {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    color: var(--neon); text-decoration: none; padding: 2px 8px;
+    border: 1px solid rgba(99,102,241,0.3); border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .lc-link:hover { background: rgba(99,102,241,0.1); }
+  .sub-actions { display: flex; gap: 6px; margin-top: 6px; align-items: center; flex-wrap: wrap; }
+
+  /* POMODORO */
+  .pomodoro-widget {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .pomo-timer-display { font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 700; color: var(--neon2); min-width: 90px; }
+  .pomo-controls { display: flex; gap: 8px; }
+  .pomo-btn {
+    padding: 7px 16px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); transition: all 0.2s;
+  }
+  .pomo-btn:hover { background: rgba(99,102,241,0.1); border-color: var(--neon); }
+  .pomo-btn.primary { background: rgba(99,102,241,0.15); border-color: var(--neon); color: var(--neon2); }
+  .pomo-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .pomo-session { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+
+  /* DAILY GOAL */
+  .daily-goal-widget {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+  }
+  .widget-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .goal-items { display: flex; flex-direction: column; gap: 10px; }
+  .goal-item { display: flex; align-items: center; gap: 10px; }
+  .goal-check { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--muted); cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .goal-check.checked { background: var(--neon3); border-color: var(--neon3); }
+  .goal-check.checked::after { content: '✓'; font-size: 9px; color: white; font-weight: 700; }
+  .goal-text { font-size: 13px; }
+  .goal-text.done { color: var(--muted); text-decoration: line-through; }
+
+  /* NOTES */
+  .notes-widget {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+  }
+  .notes-textarea {
+    width: 100%; background: var(--surface2);
+    border: 1px solid var(--border2); border-radius: 8px;
+    padding: 12px; color: var(--text);
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    resize: vertical; min-height: 100px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .notes-textarea:focus { border-color: var(--neon); }
+
+  /* QUOTE */
+  .quote-card {
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(167,139,250,0.05));
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+  }
+  .quote-text { font-size: 14px; line-height: 1.7; font-style: italic; color: var(--muted2); }
+  .quote-author { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--neon); margin-top: 8px; }
+
+  /* RESOURCES */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .resource-card {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 12px; padding: 16px 18px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .resource-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-2px); }
+  .resource-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .resource-desc { font-size: 12px; color: var(--muted2); line-height: 1.5; margin-bottom: 12px; }
+  .resource-stars { color: #fbbf24; font-size: 11px; margin-bottom: 8px; }
+  .resource-link {
+    display: inline-block; padding: 6px 14px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.25);
+    color: var(--neon2); text-decoration: none; transition: all 0.2s;
+  }
+  .resource-link:hover { background: rgba(99,102,241,0.2); }
+
+  /* SEARCH BAR */
+  .search-row { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 10px 16px;
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 8px; color: var(--text);
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--neon); }
+  .filter-btn {
+    padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border2);
+    background: var(--surface); color: var(--muted2); cursor: pointer;
+    font-size: 12px; font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .filter-btn.active { border-color: var(--neon); color: var(--neon2); background: rgba(99,102,241,0.1); }
+
+  /* RADAR CANVAS */
+  .radar-wrapper { display: flex; justify-content: center; align-items: center; padding: 16px 0; }
+
+  /* HEATMAP */
+  .heatmap-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 12px; }
+  .heat-cell {
+    aspect-ratio: 1; border-radius: 3px;
+    background: var(--surface2); transition: background 0.3s;
+  }
+  .heat-cell.h1 { background: rgba(99,102,241,0.2); }
+  .heat-cell.h2 { background: rgba(99,102,241,0.4); }
+  .heat-cell.h3 { background: rgba(99,102,241,0.65); }
+  .heat-cell.h4 { background: var(--neon); }
+
+  /* SKIP SECTION */
+  .skip-card {
+    background: rgba(244,114,182,0.05); border: 1px solid rgba(244,114,182,0.15);
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
+  }
+  .skip-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--neon4); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .skip-items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skip-item {
+    font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+    padding: 3px 10px; border-radius: 4px;
+    background: rgba(244,114,182,0.08); color: rgba(244,114,182,0.7);
+    border: 1px solid rgba(244,114,182,0.15);
+    text-decoration: line-through;
+  }
+
+  /* CHECKPOINT */
+  .checkpoint-card {
+    background: linear-gradient(135deg, rgba(52,211,153,0.06), rgba(16,185,129,0.03));
+    border: 1px solid rgba(52,211,153,0.15);
+    border-radius: 12px; padding: 16px 20px; margin: 20px 0 12px;
+  }
+  .checkpoint-title { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--neon3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .checkpoint-text { font-size: 13px; color: var(--muted2); line-height: 1.6; }
+
+  /* NEXT UP */
+  .next-up-card {
+    background: rgba(99,102,241,0.05); border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .next-up-icon { font-size: 20px; }
+  .next-up-label { font-size: 10px; font-family: 'IBM Plex Mono', monospace; color: var(--neon); letter-spacing: 2px; text-transform: uppercase; }
+  .next-up-topic { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+  /* BACK TO TOP */
+  #btt {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+    color: var(--neon2); cursor: pointer; font-size: 16px;
+    display: none; align-items: center; justify-content: center;
+    transition: all 0.2s; backdrop-filter: blur(10px);
+  }
+  #btt:hover { background: rgba(99,102,241,0.25); }
+
+  /* MOBILE MENU TOGGLE */
+  #menuBtn {
+    display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border2);
+    color: var(--text); font-size: 16px; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  @media(max-width:768px){
+    #sidebar{transform:translateX(-100%);} 
+    #sidebar.open{transform:translateX(0);}
+    #main{margin-left:0;max-width:100%;padding:0 16px 80px;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    #menuBtn{display:flex;}
+    .header-title{font-size:26px;}
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* WEEK SECTION */
+  .week-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+    border-bottom: 1px solid var(--border2); padding-bottom: 8px;
+    margin: 20px 0 16px; width: 100%;
+  }
+
+  /* DAILY STRUCTURE */
+  .daily-struct {
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 12px; padding: 16px 20px; margin: 20px 0;
+  }
+  .daily-struct-title { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .struct-row { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border2); }
+  .struct-row:last-child { border-bottom: 0; }
+  .struct-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--neon2); min-width: 80px; }
+  .struct-activity { font-size: 12px; color: var(--muted2); }
+  .struct-hours { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-left: auto; }
+
+  /* SECTION TABS */
+  #tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+  .tab {
+    padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', monospace;
+    border: 1px solid var(--border2); background: var(--surface);
+    color: var(--muted2); transition: all 0.2s;
+  }
+  .tab.active { background: rgba(99,102,241,0.12); border-color: var(--neon); color: var(--neon2); }
+  .section-content { display: none; }
+  .section-content.active { display: block; }
+
+  /* CANVAS */
+  #radarCanvas { max-width: 100%; }
+
+  /* STREAK */
+  .streak-num { font-size: 28px; font-weight: 800; color: var(--neon5); }
+
+  /* Q COUNT INPUT */
+  .q-input {
+    width: 50px; background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 5px; padding: 2px 6px;
+    color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    outline: none; text-align: center;
+  }
+  .q-input:focus { border-color: var(--neon); }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">INITIALIZING DSA SYSTEM</div>
+</div>
+
+<!-- AURORA -->
+<div class="aurora">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<!-- MOBILE MENU BTN -->
+<button id="menuBtn" onclick="toggleSidebar()">☰</button>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">AI/ML Interview Prep</div>
+      <div class="logo-title">DSA Roadmap 3M</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section"><div class="nav-label">Overview</div></div>
+      <a class="nav-item active" href="#dashboard" onclick="setTab('dashboard')"><span class="dot"></span>Dashboard<span class="nav-progress-mini" id="sb-overall">0%</span></a>
+      <a class="nav-item" href="#analytics" onclick="setTab('analytics')"><span class="dot"></span>Analytics</a>
+      <a class="nav-item" href="#productivity" onclick="setTab('productivity')"><span class="dot"></span>Productivity</a>
+
+      <div class="nav-section" style="margin-top:8px;"><div class="nav-label">Month 1</div></div>
+      <a class="nav-item" href="#arrays" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#arrays'),200)"><span class="dot"></span>Arrays<span class="nav-progress-mini" id="sb-arrays">0%</span></a>
+      <a class="nav-item" href="#strings" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#strings'),200)"><span class="dot"></span>Strings<span class="nav-progress-mini" id="sb-strings">0%</span></a>
+      <a class="nav-item" href="#hashing" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#hashing'),200)"><span class="dot"></span>Hashing<span class="nav-progress-mini" id="sb-hashing">0%</span></a>
+      <a class="nav-item" href="#sw" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#sw'),200)"><span class="dot"></span>Sliding Window<span class="nav-progress-mini" id="sb-sw">0%</span></a>
+      <a class="nav-item" href="#tp" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#tp'),200)"><span class="dot"></span>Two Pointers<span class="nav-progress-mini" id="sb-tp">0%</span></a>
+      <a class="nav-item" href="#sorting" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#sorting'),200)"><span class="dot"></span>Sorting<span class="nav-progress-mini" id="sb-sorting">0%</span></a>
+      <a class="nav-item" href="#bsearch" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#bsearch'),200)"><span class="dot"></span>Binary Search<span class="nav-progress-mini" id="sb-bsearch">0%</span></a>
+      <a class="nav-item" href="#stack" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#stack'),200)"><span class="dot"></span>Stack<span class="nav-progress-mini" id="sb-stack">0%</span></a>
+      <a class="nav-item" href="#queue" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#queue'),200)"><span class="dot"></span>Queue<span class="nav-progress-mini" id="sb-queue">0%</span></a>
+      <a class="nav-item" href="#heap" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#heap'),200)"><span class="dot"></span>Heap<span class="nav-progress-mini" id="sb-heap">0%</span></a>
+
+      <div class="nav-section" style="margin-top:8px;"><div class="nav-label">Month 2</div></div>
+      <a class="nav-item" href="#trees" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#trees'),200)"><span class="dot"></span>Trees<span class="nav-progress-mini" id="sb-trees">0%</span></a>
+      <a class="nav-item" href="#bst" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#bst'),200)"><span class="dot"></span>BST<span class="nav-progress-mini" id="sb-bst">0%</span></a>
+      <a class="nav-item" href="#graphs" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#graphs'),200)"><span class="dot"></span>Graphs<span class="nav-progress-mini" id="sb-graphs">0%</span></a>
+
+      <div class="nav-section" style="margin-top:8px;"><div class="nav-label">Month 3</div></div>
+      <a class="nav-item" href="#dp" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#dp'),200)"><span class="dot"></span>Dynamic Programming<span class="nav-progress-mini" id="sb-dp">0%</span></a>
+      <a class="nav-item" href="#mock" onclick="setTab('dashboard');setTimeout(()=>scrollTo('#mock'),200)"><span class="dot"></span>Mock & OA<span class="nav-progress-mini" id="sb-mock">0%</span></a>
+
+      <div class="nav-section" style="margin-top:8px;"><div class="nav-label">Resources</div></div>
+      <a class="nav-item" href="#resources" onclick="setTab('resources')"><span class="dot"></span>Resource Library</a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="overall-label">OVERALL PROGRESS</div>
+      <div class="overall-bar"><div class="overall-fill" id="sidebar-fill" style="width:0%"></div></div>
+      <div class="overall-pct"><span id="sidebar-pct">0%</span> Complete</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header reveal">
+      <div class="header-eyebrow">3-MONTH ROADMAP · AI/ML SWE INTERVIEWS</div>
+      <h1 class="header-title"><span class="grad-text">DSA Mastery</span><br>for FAANG + Startups</h1>
+      <p class="header-sub">A realistic, ROI-optimized roadmap covering high-frequency patterns. Max 6 hrs/day. Pattern recognition over memorization. Medium-level LeetCode focus.</p>
+    </div>
+
+    <!-- TABS -->
+    <div id="tabs">
+      <div class="tab active" onclick="setTab('dashboard')">📊 Roadmap</div>
+      <div class="tab" onclick="setTab('analytics')">📈 Analytics</div>
+      <div class="tab" onclick="setTab('productivity')">⏱ Productivity</div>
+      <div class="tab" onclick="setTab('resources')">📚 Resources</div>
+    </div>
+
+    <!-- SEARCH ROW -->
+    <div class="search-row reveal" id="search-row">
+      <input class="search-input" id="searchInput" placeholder="Search topics, algorithms..." oninput="filterTopics()">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('completed',this)">Completed</button>
+      <button class="filter-btn" onclick="setFilter('pending',this)">Pending</button>
+      <button class="filter-btn" onclick="setFilter('must',this)">Must Do</button>
+      <button class="filter-btn" onclick="expandAll()">Expand All</button>
+      <button class="filter-btn" onclick="collapseAll()">Collapse All</button>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div id="tab-dashboard" class="section-content active">
+
+      <!-- STATS -->
+      <div class="stats-grid reveal">
+        <div class="stat-card c1">
+          <div class="stat-label">Topics Done</div>
+          <div class="stat-value" id="stat-done">0</div>
+          <div class="stat-sub">of <span id="stat-total">0</span> topics</div>
+        </div>
+        <div class="stat-card c2">
+          <div class="stat-label">Questions Solved</div>
+          <div class="stat-value" id="stat-qs">0</div>
+          <div class="stat-sub">problems tracked</div>
+        </div>
+        <div class="stat-card c3">
+          <div class="stat-label">Current Streak</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-sub">days in a row</div>
+        </div>
+        <div class="stat-card c4">
+          <div class="stat-label">Est. Remaining</div>
+          <div class="stat-value" id="stat-remaining">90d</div>
+          <div class="stat-sub">to interview ready</div>
+        </div>
+      </div>
+
+      <!-- READINESS -->
+      <div class="readiness-bar-container reveal">
+        <div class="readiness-card">
+          <div class="readiness-label-block">
+            <div class="readiness-title">Interview Readiness</div>
+            <div class="readiness-level" id="readiness-level">Beginner</div>
+          </div>
+          <div class="readiness-track">
+            <div class="readiness-steps" id="readiness-steps">
+              <div class="r-step"></div><div class="r-step"></div><div class="r-step"></div><div class="r-step"></div><div class="r-step"></div>
+            </div>
+            <div class="r-labels">
+              <span class="r-lbl">Beginner</span><span class="r-lbl">Learning</span><span class="r-lbl">Comfortable</span><span class="r-lbl">Ready</span><span class="r-lbl">Strong</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEXT UP -->
+      <div class="next-up-card reveal" id="next-up">
+        <div class="next-up-icon">→</div>
+        <div><div class="next-up-label">Recommended Next</div><div class="next-up-topic" id="next-up-topic">Start with Arrays — Prefix Sum</div></div>
+      </div>
+
+      <!-- DAILY STRUCTURE -->
+      <div class="daily-struct reveal">
+        <div class="daily-struct-title">Recommended Daily Structure · Max 6 hrs</div>
+        <div class="struct-row"><span class="struct-time">Morning</span><span class="struct-activity">Concept learning + theory review</span><span class="struct-hours">1.5–2 hrs</span></div>
+        <div class="struct-row"><span class="struct-time">Afternoon</span><span class="struct-activity">Problem solving (LeetCode patterns)</span><span class="struct-hours">3 hrs</span></div>
+        <div class="struct-row"><span class="struct-time">Evening</span><span class="struct-activity">Revision + notes + weak areas</span><span class="struct-hours">1 hr</span></div>
+        <div class="struct-row"><span class="struct-time">⚠ Rest Days</span><span class="struct-activity">Every 7th day — light revision only. Burnout prevention is critical.</span><span class="struct-hours">≤1 hr</span></div>
+      </div>
+
+      <!-- SKIP SECTION -->
+      <div class="skip-card reveal">
+        <div class="skip-title">⛔ Skip Completely (Low ROI for SWE Interviews)</div>
+        <div class="skip-items">
+          <span class="skip-item">Segment Trees</span><span class="skip-item">Fenwick Trees</span><span class="skip-item">Heavy CP Tricks</span>
+          <span class="skip-item">Advanced Graph Algos</span><span class="skip-item">Geometry</span><span class="skip-item">Number Theory</span>
+          <span class="skip-item">Bitmask DP</span><span class="skip-item">FFT/NTT</span><span class="skip-item">KD Trees</span>
+        </div>
+      </div>
+
+      <!-- ====== MONTH 1 ====== -->
+      <div class="section-header reveal" id="month1">
+        <div class="section-month">📅 Month 1 · Weeks 1–4</div>
+        <h2 class="section-title">Foundations & Core Patterns</h2>
+        <p class="section-desc">Build a rock-solid foundation. Arrays, strings, hashing and sliding window cover ~60% of interview questions. Master these first.</p>
+        <div class="month-progress-bar"><div class="month-progress-fill" id="m1-fill" style="width:0%;background:linear-gradient(90deg,var(--neon),var(--neon2))"></div></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:6px"><span id="m1-pct">0%</span> complete</div>
+      </div>
+
+      <div class="week-label">── Week 1: Arrays & Strings ──────────────</div>
+
+      <div class="topics-grid" id="topics-container">
+        <!-- Topics injected by JS -->
+      </div>
+
+    </div><!-- end dashboard -->
+
+    <!-- ============ ANALYTICS ============ -->
+    <div id="tab-analytics" class="section-content">
+      <div class="section-header">
+        <div class="section-month">📈 Analytics</div>
+        <h2 class="section-title">Progress Analytics</h2>
+        <p class="section-desc">Visual breakdown of your roadmap coverage and interview readiness.</p>
+      </div>
+      <div class="stats-grid reveal" style="margin-bottom:24px;">
+        <div class="stat-card c1"><div class="stat-label">Month 1</div><div class="stat-value" id="a-m1">0%</div><div class="stat-sub">Foundations</div></div>
+        <div class="stat-card c2"><div class="stat-label">Month 2</div><div class="stat-value" id="a-m2">0%</div><div class="stat-sub">Trees & Graphs</div></div>
+        <div class="stat-card c3"><div class="stat-label">Month 3</div><div class="stat-value" id="a-m3">0%</div><div class="stat-sub">DP & Mock</div></div>
+        <div class="stat-card c4"><div class="stat-label">Overall</div><div class="stat-value" id="a-overall">0%</div><div class="stat-sub">Roadmap</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap;" class="reveal">
+        <div class="daily-struct">
+          <div class="daily-struct-title">Skill Radar Chart</div>
+          <div class="radar-wrapper"><canvas id="radarCanvas" width="280" height="280"></canvas></div>
+        </div>
+        <div class="daily-struct">
+          <div class="daily-struct-title">Activity Heatmap (Last 84 Days)</div>
+          <div class="heatmap-grid" id="heatmap"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;align-items:center">
+            <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted)">Less</span>
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--surface2)"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(99,102,241,0.3)"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(99,102,241,0.6)"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--neon)"></div>
+            <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted)">More</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily-struct reveal" style="margin-top:16px;">
+        <div class="daily-struct-title">Topic-wise Completion</div>
+        <div id="topic-bars"></div>
+      </div>
+    </div>
+
+    <!-- ============ PRODUCTIVITY ============ -->
+    <div id="tab-productivity" class="section-content">
+      <div class="section-header">
+        <div class="section-month">⏱ Productivity</div>
+        <h2 class="section-title">Study Tools</h2>
+      </div>
+
+      <div class="quote-card reveal" id="quote-card">
+        <div class="quote-text" id="quote-text">"The expert in anything was once a beginner. Every Medium LeetCode you solve today builds the FAANG muscle of tomorrow."</div>
+        <div class="quote-author">— DSA Roadmap System</div>
+      </div>
+
+      <div class="pomodoro-widget reveal">
+        <div>
+          <div class="pomo-label">POMODORO TIMER</div>
+          <div class="pomo-timer-display" id="pomo-display">25:00</div>
+          <div class="pomo-session" id="pomo-session-label">Session 1 · Focus</div>
+        </div>
+        <div class="pomo-controls">
+          <button class="pomo-btn primary" onclick="pomodoroToggle()" id="pomo-start-btn">▶ Start</button>
+          <button class="pomo-btn" onclick="pomodoroReset()">↺ Reset</button>
+          <button class="pomo-btn" onclick="pomodoroSkip()">⏭ Skip</button>
+        </div>
+        <div>
+          <div class="pomo-label">MODE</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button class="pomo-btn primary" onclick="setPomoMode(25,'Focus')" id="btn-focus">25m Focus</button>
+            <button class="pomo-btn" onclick="setPomoMode(5,'Short Break')" id="btn-short">5m Break</button>
+            <button class="pomo-btn" onclick="setPomoMode(15,'Long Break')" id="btn-long">15m Break</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily-goal-widget reveal">
+        <div class="widget-title">Today's Goals</div>
+        <div class="goal-items" id="daily-goals">
+          <div class="goal-item"><div class="goal-check" onclick="toggleGoal(this)"></div><span class="goal-text">Study 1 new concept (1.5–2 hrs)</span></div>
+          <div class="goal-item"><div class="goal-check" onclick="toggleGoal(this)"></div><span class="goal-text">Solve 5–8 LeetCode problems (3 hrs)</span></div>
+          <div class="goal-item"><div class="goal-check" onclick="toggleGoal(this)"></div><span class="goal-text">Revise yesterday's topic (1 hr)</span></div>
+          <div class="goal-item"><div class="goal-check" onclick="toggleGoal(this)"></div><span class="goal-text">Log today's questions count</span></div>
+          <div class="goal-item"><div class="goal-check" onclick="toggleGoal(this)"></div><span class="goal-text">Update streak in dashboard</span></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+          <button class="pomo-btn" onclick="incrementStreak()">🔥 Mark Today Done</button>
+          <span style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;">Current streak: <span class="streak-num" id="streak-display">0</span></span>
+        </div>
+      </div>
+
+      <div class="daily-goal-widget reveal" style="margin-top:16px;">
+        <div class="widget-title">Questions Solved Today</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:4px;">
+          <input class="q-input" id="q-today" type="number" min="0" value="0" oninput="updateQCount()">
+          <span style="font-size:12px;color:var(--muted2)">problems today</span>
+          <span style="font-size:12px;color:var(--muted)">Total: <span style="color:var(--neon2)" id="q-total-display">0</span></span>
+        </div>
+      </div>
+
+      <div class="notes-widget reveal">
+        <div class="widget-title">Quick Notes</div>
+        <textarea class="notes-textarea" id="notes-area" placeholder="Write your notes, weak areas, patterns to remember..." oninput="saveNotes()"></textarea>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--neon3);margin-top:6px;">✓ Auto-saved to localStorage</div>
+      </div>
+
+      <div class="daily-struct reveal" style="margin-top:16px;">
+        <div class="daily-struct-title">Weak Area Recommendations</div>
+        <div id="weak-recommendations" style="font-size:13px;color:var(--muted2);line-height:2;">Complete some topics to see personalized weak area recommendations.</div>
+      </div>
+    </div>
+
+    <!-- ============ RESOURCES ============ -->
+    <div id="tab-resources" class="section-content">
+      <div class="section-header">
+        <div class="section-month">📚 Resources</div>
+        <h2 class="section-title">Premium Resource Library</h2>
+        <p class="section-desc">Curated resources optimized for AI/ML SWE interview preparation.</p>
+      </div>
+      <div class="resources-grid reveal">
+        <div class="resource-card">
+          <div class="resource-name">LeetCode</div>
+          <div class="resource-stars">★★★★★</div>
+          <div class="resource-desc">The gold standard for interview prep. Focus on Medium problems with high acceptance rates. Tag filter is invaluable.</div>
+          <div class="resource-desc" style="color:var(--neon3);font-size:11px;">Best for: Pattern practice</div>
+          <a class="resource-link" href="https://leetcode.com" target="_blank">Open LeetCode →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-name">NeetCode.io</div>
+          <div class="resource-stars">★★★★★</div>
+          <div class="resource-desc">Exceptional video solutions with pattern explanations. NeetCode 150 is perfectly aligned with this roadmap.</div>
+          <div class="resource-desc" style="color:var(--neon3);font-size:11px;">Best for: Visual learners</div>
+          <a class="resource-link" href="https://neetcode.io" target="_blank">Open NeetCode →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-name">Blind 75</div>
+          <div class="resource-stars">★★★★☆</div>
+          <div class="resource-desc">Curated 75 problems covering all major patterns. The minimum viable set for FAANG preparation. Do after NeetCode 150.</div>
+          <div class="resource-desc" style="color:var(--neon5);font-size:11px;">Best for: Final revision sprint</div>
+          <a class="resource-link" href="https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-75-LeetCode-Questions-to-Save-Your-Time-OaM1orEU" target="_blank">Open Blind 75 →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-name">Striver A2Z DSA</div>
+          <div class="resource-stars">★★★★★</div>
+          <div class="resource-desc">Complete structured roadmap with concept videos. Best free resource for understanding algorithms from scratch.</div>
+          <div class="resource-desc" style="color:var(--neon3);font-size:11px;">Best for: Concept building</div>
+          <a class="resource-link" href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/" target="_blank">Open Striver →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-name">GeeksforGeeks</div>
+          <div class="resource-stars">★★★☆☆</div>
+          <div class="resource-desc">Comprehensive algorithm explanations with code. Best used as a reference when you need theory clarity on specific topics.</div>
+          <div class="resource-desc" style="color:var(--muted);font-size:11px;">Best for: Quick theory lookup</div>
+          <a class="resource-link" href="https://www.geeksforgeeks.org/" target="_blank">Open GFG →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-name">roadmap.sh/computer-science</div>
+          <div class="resource-stars">★★★★☆</div>
+          <div class="resource-desc">Visual roadmaps for computer science. Great for seeing the big picture and not feeling lost in the journey.</div>
+          <div class="resource-desc" style="color:var(--neon2);font-size:11px;">Best for: Big-picture view</div>
+          <a class="resource-link" href="https://roadmap.sh/computer-science" target="_blank">Open roadmap.sh →</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ==========================================
+// DATA: ALL TOPICS
+// ==========================================
+const TOPICS = [
+  {
+    id: 'arrays', name: 'Arrays', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '7 days', qCount: 25, freq: 5,
+    desc: 'Foundation of every interview. Master these first.',
+    subtopics: [
+      { id:'arr-ps', name:'Prefix Sum', idea:'Precompute cumulative sums to answer range queries in O(1). Essential for subarray problems.', trick:'Use 1-indexed prefix sum to simplify boundary conditions.', mistake:'Forgetting to handle index 0 — always initialize prefix[0]=0.', time:'O(n)', space:'O(n)', count:5, lc:'https://leetcode.com/problems/range-sum-query-immutable/', difficulty:'easy' },
+      { id:'arr-kad', name:'Kadane\'s Algorithm', idea:'Track current_sum and max_sum in single pass. Best subarray sum in O(n).', trick:'Reset current_sum to 0 when it goes negative.', mistake:'Not initializing max_sum to nums[0] — fails if all nums are negative.', time:'O(n)', space:'O(1)', count:6, lc:'https://leetcode.com/problems/maximum-subarray/', difficulty:'medium' },
+      { id:'arr-dnf', name:'Dutch National Flag', idea:'3-way partitioning with low, mid, high pointers. Sort 0s, 1s, 2s in one pass.', trick:'Swap mid with low when element=0, with high when element=2. Only advance mid when element=1.', mistake:'Incrementing mid after swapping with high — high element not yet checked.', time:'O(n)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/sort-colors/', difficulty:'medium' },
+      { id:'arr-bm', name:'Boyer-Moore Voting', idea:'Find majority element (>n/2) in O(n) with O(1) space. Candidate cancellation principle.', trick:'Count up for candidate match, down for mismatch. Reset at 0.', mistake:'Forgetting to verify candidate in cases where >n/2 is not guaranteed.', time:'O(n)', space:'O(1)', count:3, lc:'https://leetcode.com/problems/majority-element/', difficulty:'easy' },
+      { id:'arr-mi', name:'Merge Intervals', idea:'Sort by start, then greedily merge overlapping intervals.', trick:'Check if current.start <= last_end. Update last_end = max(last_end, current.end).', mistake:'Not sorting before merging — produces wrong results.', time:'O(n log n)', space:'O(n)', count:5, lc:'https://leetcode.com/problems/merge-intervals/', difficulty:'medium' },
+      { id:'arr-da', name:'Difference Array', idea:'Efficiently apply range updates by marking +1 at start and -1 after end, then prefix sum.', trick:'Combine with prefix sum to get O(1) updates and O(n) reconstruction.', mistake:'Off-by-one on the -1 index — should be i=right+1.', time:'O(n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/car-pooling/', difficulty:'medium' },
+      { id:'arr-pes', name:'Product Except Self', idea:'Use left-pass and right-pass instead of division. Works even with zeros.', trick:'Left product array × right running product in single right pass.', mistake:'Using division — fails when array contains zero.', time:'O(n)', space:'O(1)*', count:3, lc:'https://leetcode.com/problems/product-of-array-except-self/', difficulty:'medium' },
+      { id:'arr-trw', name:'Trapping Rain Water', idea:'Water at each bar = min(max_left, max_right) - height[i]. Use two pointers.', trick:'Process from the side with smaller max — water is bounded by the smaller wall.', mistake:'Using O(n) extra space when two-pointer approach is cleaner.', time:'O(n)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/trapping-rain-water/', difficulty:'hard' },
+    ]
+  },
+  {
+    id: 'strings', name: 'Strings', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '5 days', qCount: 20, freq: 5,
+    subtopics: [
+      { id:'str-fc', name:'Frequency Counting', idea:'Use hashmap or array[26] to count character frequencies. Core of most anagram/permutation problems.', trick:'Frequency diff array — increment for s1, decrement for s2, check all zeros.', mistake:'Using sorted comparison O(n log n) when frequency count is O(n).', time:'O(n)', space:'O(1)*', count:5, lc:'https://leetcode.com/problems/valid-anagram/', difficulty:'easy' },
+      { id:'str-sw', name:'Sliding Window Strings', idea:'Maintain char frequency map in window. Expand right, shrink left when invalid.', trick:'Use "formed" counter to track when all required chars are satisfied.', mistake:'Not properly decrementing count when shrinking window.', time:'O(n)', space:'O(k)', count:6, lc:'https://leetcode.com/problems/minimum-window-substring/', difficulty:'hard' },
+      { id:'str-kmp', name:'KMP Basics', idea:'Build failure function (LPS array) to skip redundant comparisons. Pattern matching in O(n+m).', trick:'Focus on understanding the LPS array construction — interviews rarely need full KMP, just the concept.', mistake:'Implementing from scratch in interviews — just know the idea and O(n+m) claim.', time:'O(n+m)', space:'O(m)', count:3, lc:'https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/', difficulty:'medium' },
+      { id:'str-rk', name:'Rabin-Karp Basics', idea:'Rolling hash for string matching. Compute hash in O(n), slide window updating hash in O(1).', trick:'Use mod prime to avoid overflow. Know rolling hash formula.', mistake:'Hash collision — must verify actual string match when hashes match.', time:'O(n+m)', space:'O(1)', count:2, lc:'https://leetcode.com/problems/repeated-string-match/', difficulty:'medium' },
+      { id:'str-pal', name:'Palindrome Expansion', idea:'Expand from center (both odd and even length). Find all palindromes.', trick:'Two separate expansions: (i,i) for odd, (i,i+1) for even length palindromes.', mistake:'Only checking odd-length palindromes — missing even ones.', time:'O(n²)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/longest-palindromic-substring/', difficulty:'medium' },
+      { id:'str-sh', name:'String Hashing Basics', idea:'Map string to integer using polynomial rolling hash. Enables O(1) substring comparison.', trick:'Know the formula: hash = Σ char[i] × p^i mod m.', mistake:'Forgetting this is primarily a competitive programming trick — interviewers rarely require it.', time:'O(n)', space:'O(n)', count:2, lc:'https://leetcode.com/problems/longest-duplicate-substring/', difficulty:'hard' },
+    ]
+  },
+  {
+    id: 'hashing', name: 'Hashing', month: 1, priority: 'must', difficulty: 'easy',
+    duration: '3 days', qCount: 15, freq: 5,
+    subtopics: [
+      { id:'hash-map', name:'HashMap Patterns', idea:'Key insight: O(1) lookup converts O(n²) brute force to O(n). Two-sum is the prototype.', trick:'Store value → index mapping. Check complement before storing.', mistake:'Checking after storing — misses the case where complement is same element.', time:'O(n)', space:'O(n)', count:6, lc:'https://leetcode.com/problems/two-sum/', difficulty:'easy' },
+      { id:'hash-set', name:'HashSet for Dedup', idea:'Detect duplicates, find missing numbers, check containment in O(1).', trick:'For consecutive sequences: check if x-1 exists before starting a chain count.', mistake:'Nested loop approach — set gives O(n) vs O(n²).', time:'O(n)', space:'O(n)', count:5, lc:'https://leetcode.com/problems/longest-consecutive-sequence/', difficulty:'medium' },
+      { id:'hash-group', name:'Grouping Patterns', idea:'Use sorted string or frequency tuple as key to group anagrams.', trick:'Sort each string as key — all anagrams map to same sorted key.', mistake:'Comparing strings directly — misses anagram groups.', time:'O(n·k log k)', space:'O(n·k)', count:4, lc:'https://leetcode.com/problems/group-anagrams/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'sw', name: 'Sliding Window', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '4 days', qCount: 18, freq: 5,
+    subtopics: [
+      { id:'sw-fixed', name:'Fixed-Size Window', idea:'Window of exact size k — use add-right remove-left pattern.', trick:'Initialize first k elements, then slide: add nums[i], remove nums[i-k].', mistake:'Recalculating window sum from scratch — O(n·k) vs O(n).', time:'O(n)', space:'O(1)', count:5, lc:'https://leetcode.com/problems/maximum-average-subarray-i/', difficulty:'easy' },
+      { id:'sw-var', name:'Variable-Size Window', idea:'Expand right freely, shrink left when constraint violated. Find longest/shortest valid subarray.', trick:'Two types: longest window (shrink when invalid) vs shortest window (shrink when valid).', mistake:'Shrinking too aggressively — move left by 1 each iteration, not jump.', time:'O(n)', space:'O(1)', count:7, lc:'https://leetcode.com/problems/longest-substring-without-repeating-characters/', difficulty:'medium' },
+      { id:'sw-atmost', name:'At Most K Pattern', idea:'Count subarrays with at most K distinct — subtract "at most K-1" to get "exactly K".', trick:'f(exactly K) = f(atMost K) - f(atMost K-1). Elegant reduction.', mistake:'Trying to directly count "exactly K" with sliding window — not straightforward.', time:'O(n)', space:'O(k)', count:4, lc:'https://leetcode.com/problems/subarrays-with-k-different-integers/', difficulty:'hard' },
+    ]
+  },
+  {
+    id: 'tp', name: 'Two Pointers', month: 1, priority: 'must', difficulty: 'easy',
+    duration: '3 days', qCount: 15, freq: 5,
+    subtopics: [
+      { id:'tp-opp', name:'Opposite End Pointers', idea:'Left=0, right=n-1. Move toward center based on condition. Classic for sorted arrays.', trick:'For target sum: move left if sum < target, right if sum > target.', mistake:'Using on unsorted array without sorting first.', time:'O(n)', space:'O(1)', count:6, lc:'https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/', difficulty:'medium' },
+      { id:'tp-same', name:'Same Direction Pointers', idea:'Slow and fast pointer. Remove duplicates, find cycle, partition in-place.', trick:'Slow pointer marks the "write position", fast pointer scans.', mistake:'Not handling edge case of empty array.', time:'O(n)', space:'O(1)', count:5, lc:'https://leetcode.com/problems/remove-duplicates-from-sorted-array/', difficulty:'easy' },
+      { id:'tp-3sum', name:'Three Sum Pattern', idea:'Fix one element, use two-pointer for the remaining pair. Skip duplicates carefully.', trick:'Sort first. Skip i if nums[i]==nums[i-1]. After finding triplet, skip l and r duplicates too.', mistake:'Not skipping duplicates — produces duplicate triplets.', time:'O(n²)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/3sum/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'sorting', name: 'Sorting', month: 1, priority: 'important', difficulty: 'medium',
+    duration: '3 days', qCount: 10, freq: 3,
+    subtopics: [
+      { id:'sort-merge', name:'Merge Sort', idea:'Divide and conquer. Stable O(n log n). Used in inversion count and external sorting.', trick:'Inversion count = count merges where left[i] > right[j].', mistake:'Using bubble/insertion sort in interviews — always prefer n log n.', time:'O(n log n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/sort-an-array/', difficulty:'medium' },
+      { id:'sort-quick', name:'Quickselect', idea:'Find kth smallest in O(n) average using partition. Not a sort, but related.', trick:'Only recurse into the partition that contains kth element.', mistake:'Worst case O(n²) on sorted input — use random pivot.', time:'O(n) avg', space:'O(log n)', count:3, lc:'https://leetcode.com/problems/kth-largest-element-in-an-array/', difficulty:'medium' },
+      { id:'sort-custom', name:'Custom Comparators', idea:'Sort by multiple keys, frequency, or custom logic using lambda comparators.', trick:'For "largest number": compare str(a)+str(b) vs str(b)+str(a).', mistake:'Integer overflow in comparator return — return difference of strings, not numbers.', time:'O(n log n)', space:'O(n)', count:3, lc:'https://leetcode.com/problems/largest-number/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'bsearch', name: 'Binary Search', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '5 days', qCount: 20, freq: 5,
+    subtopics: [
+      { id:'bs-std', name:'Standard Binary Search', idea:'Eliminate half the search space each iteration. O(log n). Know lo=mid+1 vs lo=mid patterns.', trick:'Use lo <= hi for exact target. Use lo < hi for boundary (lower/upper bound).', mistake:'Integer overflow with mid=(lo+hi)/2 — use mid=lo+(hi-lo)/2.', time:'O(log n)', space:'O(1)', count:5, lc:'https://leetcode.com/problems/binary-search/', difficulty:'easy' },
+      { id:'bs-lb', name:'Lower/Upper Bound', idea:'First/last occurrence of target. Bisect_left vs bisect_right pattern.', trick:'Lower bound: when found, set hi=mid. Upper bound: when found, set lo=mid+1.', mistake:'Off-by-one in final answer — verify with small examples.', time:'O(log n)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/', difficulty:'medium' },
+      { id:'bs-ans', name:'Binary Search on Answer', idea:'Search the answer space, not array. "Minimum maximum" or "Maximum minimum" problems.', trick:'Define valid(mid) predicate. Binary search on possible answer range.', mistake:'Not identifying that the answer space is monotonic — required for BS on answer.', time:'O(n log n)', space:'O(1)', count:6, lc:'https://leetcode.com/problems/koko-eating-bananas/', difficulty:'medium' },
+      { id:'bs-rot', name:'Rotated Sorted Array', idea:'One half is always sorted. Use that to determine which side target lies in.', trick:'If nums[lo] <= nums[mid]: left is sorted. Check if target in [lo,mid] range.', mistake:'Using standard BS — misses the rotation invariant.', time:'O(log n)', space:'O(1)', count:4, lc:'https://leetcode.com/problems/search-in-rotated-sorted-array/', difficulty:'medium' },
+      { id:'bs-peak', name:'Peak Element', idea:'Find local peak in O(log n). Move toward higher neighbor.', trick:'If nums[mid] < nums[mid+1]: peak is to the right. Else left or at mid.', mistake:'Trying O(n) linear scan — misses the O(log n) BS opportunity.', time:'O(log n)', space:'O(1)', count:3, lc:'https://leetcode.com/problems/find-peak-element/', difficulty:'medium' },
+      { id:'bs-mat', name:'Matrix Search', idea:'Treat 2D matrix as 1D sorted array. Map index: row=mid//n, col=mid%n.', trick:'Start from top-right corner for "sorted row and column" variant.', mistake:'Converting to 1D array explicitly — wastes O(m*n) space.', time:'O(log mn)', space:'O(1)', count:3, lc:'https://leetcode.com/problems/search-a-2d-matrix/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'stack', name: 'Stack', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '4 days', qCount: 15, freq: 4,
+    subtopics: [
+      { id:'stk-mono', name:'Monotonic Stack', idea:'Maintain increasing or decreasing stack. Enables O(n) solution for next/prev greater/smaller.', trick:'Pop when current element breaks monotonic property — the current element is the answer for all popped elements.', mistake:'Not understanding when to use increasing vs decreasing monotonic stack.', time:'O(n)', space:'O(n)', count:6, lc:'https://leetcode.com/problems/daily-temperatures/', difficulty:'medium' },
+      { id:'stk-nge', name:'Next Greater Element', idea:'Classic monotonic stack application. Process right to left or left to right with stack.', trick:'Circular array: iterate 2n, use mod n for actual index.', mistake:'O(n²) brute force when stack gives O(n).', time:'O(n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/next-greater-element-i/', difficulty:'easy' },
+      { id:'stk-hist', name:'Largest Rectangle in Histogram', idea:'For each bar, find leftmost and rightmost bar taller or equal. Monotonic stack gives O(n).', trick:'Add sentinel bars (height 0) at both ends to flush stack at boundaries.', mistake:'O(n²) brute force — this problem has a clean O(n) stack solution.', time:'O(n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/largest-rectangle-in-histogram/', difficulty:'hard' },
+      { id:'stk-par', name:'Valid Parentheses', idea:'Push open brackets, pop and match on close brackets.', trick:'Push the EXPECTED closing bracket on open — simplifies matching logic.', mistake:'Empty stack check on closing bracket — must check before pop.', time:'O(n)', space:'O(n)', count:3, lc:'https://leetcode.com/problems/valid-parentheses/', difficulty:'easy' },
+      { id:'stk-min', name:'Min Stack', idea:'Maintain auxiliary stack of minimums. Each position stores current minimum.', trick:'Only push to min stack when new element ≤ current min (optimization).', mistake:'Storing global minimum — doesn\'t update correctly on pop.', time:'O(1)', space:'O(n)', count:2, lc:'https://leetcode.com/problems/min-stack/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'queue', name: 'Queue', month: 1, priority: 'important', difficulty: 'medium',
+    duration: '3 days', qCount: 10, freq: 3,
+    subtopics: [
+      { id:'q-bfs', name:'BFS Queue Pattern', idea:'Level-order traversal. Use queue with size snapshot for level separation.', trick:'Snapshot queue size at start of each level: for _ in range(level_size).', mistake:'Not separating levels — mixing elements from different levels.', time:'O(n)', space:'O(w)', count:5, lc:'https://leetcode.com/problems/binary-tree-level-order-traversal/', difficulty:'medium' },
+      { id:'q-deq', name:'Deque / Sliding Window Max', idea:'Monotonic deque maintains useful candidates. Front is always the current window maximum.', trick:'Pop from back when new element is larger. Pop from front when index out of window.', mistake:'Using max heap O(n log n) when deque gives O(n).', time:'O(n)', space:'O(k)', count:4, lc:'https://leetcode.com/problems/sliding-window-maximum/', difficulty:'hard' },
+      { id:'q-circ', name:'Circular Queue', idea:'Fixed-size queue using array with head/tail modular arithmetic.', trick:'Full condition: (tail+1)%size == head. Empty condition: head == tail.', mistake:'Not handling wrap-around correctly with mod.', time:'O(1)', space:'O(n)', count:2, lc:'https://leetcode.com/problems/design-circular-queue/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'heap', name: 'Heap / Priority Queue', month: 1, priority: 'must', difficulty: 'medium',
+    duration: '4 days', qCount: 15, freq: 4,
+    subtopics: [
+      { id:'hp-topk', name:'Top K Pattern', idea:'Min heap of size k gives top k largest in O(n log k). Very common interview pattern.', trick:'Push to heap, pop when size > k. Remaining heap contains top k.', mistake:'Using full sort O(n log n) when heap gives O(n log k).', time:'O(n log k)', space:'O(k)', count:5, lc:'https://leetcode.com/problems/top-k-frequent-elements/', difficulty:'medium' },
+      { id:'hp-kth', name:'Kth Largest/Smallest', idea:'Kth largest = top of min heap of size k after processing n elements.', trick:'Use quickselect for O(n) average, heap for guaranteed O(n log k).', mistake:'Sorting full array — unnecessary when only Kth element is needed.', time:'O(n log k)', space:'O(k)', count:4, lc:'https://leetcode.com/problems/kth-largest-element-in-an-array/', difficulty:'medium' },
+      { id:'hp-merge', name:'K-way Merge', idea:'Merge k sorted lists using min heap. Extract min, push next element from same list.', trick:'Heap element = (value, list_index, element_index). Use list_index to fetch next.', mistake:'Not storing list pointer in heap — can\'t fetch next element.', time:'O(n log k)', space:'O(k)', count:4, lc:'https://leetcode.com/problems/merge-k-sorted-lists/', difficulty:'hard' },
+      { id:'hp-med', name:'Median from Stream', idea:'Two heaps: max heap for lower half, min heap for upper half. Balance sizes.', trick:'Always push to max heap first, then balance. Max heap size = min heap size or +1.', mistake:'Not rebalancing after each insert — median calculation breaks.', time:'O(log n)', space:'O(n)', count:3, lc:'https://leetcode.com/problems/find-median-from-data-stream/', difficulty:'hard' },
+    ]
+  },
+
+  // ===== MONTH 2 =====
+  {
+    id: 'trees', name: 'Trees & Traversals', month: 2, priority: 'must', difficulty: 'medium',
+    duration: '8 days', qCount: 25, freq: 5,
+    subtopics: [
+      { id:'tr-rec', name:'Recursive DFS Traversals', idea:'Inorder, preorder, postorder. Most tree problems solved with recursive DFS.', trick:'Return value from subtrees to parent. Think about what each call should return.', mistake:'Not handling null node base case.', time:'O(n)', space:'O(h)', count:5, lc:'https://leetcode.com/problems/binary-tree-inorder-traversal/', difficulty:'easy' },
+      { id:'tr-iter', name:'Iterative Traversals', idea:'Explicit stack simulates call stack. Needed when recursion depth is limited.', trick:'Inorder iterative: push all left, then pop, go right.', mistake:'Infinite loop when not moving to right child after processing node.', time:'O(n)', space:'O(h)', count:4, lc:'https://leetcode.com/problems/binary-tree-preorder-traversal/', difficulty:'easy' },
+      { id:'tr-bfs', name:'BFS / Level Order', idea:'Queue-based level-by-level traversal. Use size snapshot for level separation.', trick:'Many "level" problems: right side view, zigzag, max level sum.', mistake:'Not taking size snapshot — mixing level elements.', time:'O(n)', space:'O(w)', count:5, lc:'https://leetcode.com/problems/binary-tree-level-order-traversal/', difficulty:'medium' },
+      { id:'tr-dia', name:'Diameter of Tree', idea:'Longest path = max left_height + right_height at each node. Track global max.', trick:'Return height from recursive calls. Update diameter as side effect.', mistake:'Computing height separately — O(n²) vs O(n) with combined pass.', time:'O(n)', space:'O(h)', count:3, lc:'https://leetcode.com/problems/diameter-of-binary-tree/', difficulty:'easy' },
+      { id:'tr-lca', name:'Lowest Common Ancestor', idea:'If both targets are in different subtrees, current node is LCA.', trick:'Return node if it equals p or q. LCA is where both subtrees return non-null.', mistake:'Not handling case where one node is ancestor of the other.', time:'O(n)', space:'O(h)', count:4, lc:'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/', difficulty:'medium' },
+      { id:'tr-bal', name:'Balanced / Valid BST', idea:'Balanced: |left_h - right_h| ≤ 1 at every node. BST: left < root < right globally.', trick:'Return -1 as sentinel for "unbalanced". For BST validation, pass min/max bounds down.', mistake:'Only checking root level for balance — must check every node.', time:'O(n)', space:'O(h)', count:3, lc:'https://leetcode.com/problems/validate-binary-search-tree/', difficulty:'medium' },
+      { id:'tr-morris', name:'Morris Traversal', idea:'O(1) space inorder traversal using temporary thread links. Interview bonus topic.', trick:'Find inorder predecessor, create thread, traverse, remove thread.', mistake:'Treating this as must-know — it\'s impressive but rarely required.', time:'O(n)', space:'O(1)', count:1, lc:'https://leetcode.com/problems/binary-tree-inorder-traversal/', difficulty:'hard' },
+    ]
+  },
+  {
+    id: 'bst', name: 'BST Operations', month: 2, priority: 'must', difficulty: 'medium',
+    duration: '3 days', qCount: 12, freq: 4,
+    subtopics: [
+      { id:'bst-ops', name:'BST Insert/Delete/Search', idea:'Leverage BST property to skip half the tree at each step.', trick:'Delete: handle 0, 1, 2 children separately. For 2 children, replace with inorder successor.', mistake:'Not updating parent pointer on delete — broken BST structure.', time:'O(h)', space:'O(h)', count:4, lc:'https://leetcode.com/problems/delete-node-in-a-bst/', difficulty:'medium' },
+      { id:'bst-kth', name:'Kth Smallest in BST', idea:'Inorder traversal of BST gives sorted order. Stop at Kth element.', trick:'Use iterative inorder with counter for early termination.', mistake:'Full traversal — early termination is cleaner.', time:'O(h+k)', space:'O(h)', count:3, lc:'https://leetcode.com/problems/kth-smallest-element-in-a-bst/', difficulty:'medium' },
+      { id:'bst-range', name:'Range Queries in BST', idea:'Prune subtrees outside range using BST property.', trick:'Skip left subtree if low > root.val. Skip right if high < root.val.', mistake:'Full DFS without pruning — misses BST optimization.', time:'O(h+k)', space:'O(h)', count:3, lc:'https://leetcode.com/problems/range-sum-of-bst/', difficulty:'easy' },
+    ]
+  },
+  {
+    id: 'graphs', name: 'Graphs', month: 2, priority: 'must', difficulty: 'hard',
+    duration: '10 days', qCount: 25, freq: 4,
+    subtopics: [
+      { id:'gr-bfs', name:'BFS for Shortest Path', idea:'Unweighted shortest path. Level = distance. Visited set prevents revisiting.', trick:'For multi-source BFS: push all sources initially. Grid BFS: 4 directions.', mistake:'Not marking visited before pushing to queue — leads to duplicate processing.', time:'O(V+E)', space:'O(V)', count:5, lc:'https://leetcode.com/problems/number-of-islands/', difficulty:'medium' },
+      { id:'gr-dfs', name:'DFS for Exploration', idea:'Explore as deep as possible. Use for connected components, cycles, path existence.', trick:'Iterative DFS with stack or recursive. Backtracking: undo state after DFS call.', mistake:'Not marking visited — infinite loops on cyclic graphs.', time:'O(V+E)', space:'O(V)', count:5, lc:'https://leetcode.com/problems/clone-graph/', difficulty:'medium' },
+      { id:'gr-cc', name:'Connected Components', idea:'Count number of islands/components using union-find or DFS.', trick:'Union-Find: rank + path compression gives near O(1) per operation.', mistake:'Reusing the same visited array without reset for each component start.', time:'O(V+E)', space:'O(V)', count:4, lc:'https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/', difficulty:'medium' },
+      { id:'gr-cyc', name:'Cycle Detection', idea:'Undirected: DFS with parent tracking. Directed: DFS with 3-color marking (white/gray/black).', trick:'Gray = currently in stack. If we reach a gray node, there\'s a cycle.', mistake:'Using undirected cycle detection on directed graph — gives false positives.', time:'O(V+E)', space:'O(V)', count:4, lc:'https://leetcode.com/problems/course-schedule/', difficulty:'medium' },
+      { id:'gr-topo', name:'Topological Sort Basics', idea:'DFS-based (post-order) or Kahn\'s BFS (in-degree). For DAGs only.', trick:'Kahn\'s: start with all in-degree 0 nodes. BFS removes edges as nodes are processed.', mistake:'Applying to cyclic graph — not possible. Detect cycle first.', time:'O(V+E)', space:'O(V)', count:5, lc:'https://leetcode.com/problems/course-schedule-ii/', difficulty:'medium' },
+      { id:'gr-uf', name:'Union Find Basics', idea:'Disjoint set union. find() with path compression, union() with rank.', trick:'Path compression: parent[x] = find(parent[x]) recursively flattens tree.', mistake:'Union without rank — degrades to O(n) per operation.', time:'O(α(n))≈O(1)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/redundant-connection/', difficulty:'medium' },
+      { id:'gr-grid', name:'Grid BFS/DFS Pattern', idea:'2D grid = implicit graph. Cells = nodes, adjacency = 4/8 directions.', trick:'directions = [(0,1),(0,-1),(1,0),(-1,0)]. Check bounds before visiting.', mistake:'Modifying grid in-place without reset — can corrupt state in multi-query problems.', time:'O(m*n)', space:'O(m*n)', count:5, lc:'https://leetcode.com/problems/walls-and-gates/', difficulty:'medium' },
+    ]
+  },
+
+  // ===== MONTH 3 =====
+  {
+    id: 'dp', name: 'Dynamic Programming', month: 3, priority: 'must', difficulty: 'hard',
+    duration: '14 days', qCount: 30, freq: 5,
+    subtopics: [
+      { id:'dp-memo', name:'Memoization (Top-Down)', idea:'Recursive + cache. Natural thinking order. Best for problems with natural recursive structure.', trick:'Cache key = function arguments. Use @cache or dict.', mistake:'Not identifying the state space — causes incorrect memoization.', time:'O(states×transitions)', space:'O(states)', count:5, lc:'https://leetcode.com/problems/fibonacci-number/', difficulty:'easy' },
+      { id:'dp-tab', name:'Tabulation (Bottom-Up)', idea:'Fill DP table iteratively. Reverse order of memoization.', trick:'Identify base cases first. Then write transition: dp[i] = f(dp[i-1], dp[i-2],...)', mistake:'Wrong iteration order — ensure dependencies are filled before use.', time:'O(states×transitions)', space:'O(states)', count:5, lc:'https://leetcode.com/problems/climbing-stairs/', difficulty:'easy' },
+      { id:'dp-space', name:'Space Optimization', idea:'Many 1D DPs only need previous row. 2D DPs sometimes need only previous column.', trick:'Replace dp[i][j] with two rolling arrays or even just two variables.', mistake:'Space optimizing before correctness verified — optimize last.', time:'Same', space:'O(n) → O(1)', count:4, lc:'https://leetcode.com/problems/house-robber/', difficulty:'medium' },
+      { id:'dp-fib', name:'Fibonacci Pattern', idea:'dp[i] depends on previous 1–2 states. House Robber, climbing stairs, min cost.', trick:'House Robber: dp[i] = max(dp[i-1], dp[i-2]+nums[i]).', mistake:'Starting iteration from wrong index — off-by-one.', time:'O(n)', space:'O(1)', count:5, lc:'https://leetcode.com/problems/house-robber/', difficulty:'medium' },
+      { id:'dp-knap', name:'0/1 Knapsack Pattern', idea:'Include or exclude item. dp[i][w] = max value using first i items with weight w.', trick:'Reverse iteration on weight for 1D optimization.', mistake:'Forward iteration in 1D — allows item reuse (unbounded knapsack, different problem).', time:'O(n×W)', space:'O(W)', count:5, lc:'https://leetcode.com/problems/partition-equal-subset-sum/', difficulty:'medium' },
+      { id:'dp-lis', name:'LIS Pattern', idea:'Longest Increasing Subsequence. O(n²) DP or O(n log n) patience sorting.', trick:'Binary search on "patience" piles for O(n log n) approach.', mistake:'Using LCS between array and sorted array — works but LIS DP is more direct.', time:'O(n log n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/longest-increasing-subsequence/', difficulty:'medium' },
+      { id:'dp-lcs', name:'LCS Pattern', idea:'Longest Common Subsequence. dp[i][j] = LCS of first i chars of s1 and j chars of s2.', trick:'When s1[i]==s2[j]: dp[i][j]=dp[i-1][j-1]+1. Else: max(dp[i-1][j], dp[i][j-1]).', mistake:'Confusing LCS with LIS — these are different problems.', time:'O(m×n)', space:'O(m×n)', count:4, lc:'https://leetcode.com/problems/longest-common-subsequence/', difficulty:'medium' },
+      { id:'dp-grid', name:'Grid DP', idea:'Unique paths, min path sum in 2D grid. dp[i][j] depends on dp[i-1][j] and dp[i][j-1].', trick:'First row and first column are base cases. Fill row by row.', mistake:'Not handling obstacles — check grid[i][j]==1 before computing.', time:'O(m×n)', space:'O(n)', count:4, lc:'https://leetcode.com/problems/unique-paths/', difficulty:'medium' },
+    ]
+  },
+  {
+    id: 'mock', name: 'Mock Interviews & OA', month: 3, priority: 'must', difficulty: 'medium',
+    duration: '21 days', qCount: 40, freq: 5,
+    subtopics: [
+      { id:'mock-blind', name:'Blind 75 Sweep', idea:'Complete all 75 problems. Focus on problems you couldn\'t solve without hints.', trick:'Do the problem, then watch NeetCode explanation. Redo from scratch 2 days later.', mistake:'Watching solution before genuinely trying for 20–25 minutes.', time:'Varies', space:'Varies', count:75, lc:'https://neetcode.io/practice', difficulty:'medium' },
+      { id:'mock-oa', name:'Online Assessment Practice', idea:'Timed practice: 2 problems in 75 minutes. Simulate real OA pressure.', trick:'Always write brute force first, then optimize. Partial credit matters.', mistake:'Spending all time on one hard problem — partial solution on both beats nothing.', time:'75 min', space:'N/A', count:20, lc:'https://leetcode.com/interview/', difficulty:'medium' },
+      { id:'mock-mock', name:'Mock Interview Sessions', idea:'Verbalize thinking. Practice on Pramp, Interviewing.io, or with peers.', trick:'URTD: Understand, Repeat, Think aloud, Design + Code. Never code silently.', mistake:'Jumping to code without discussing approach — red flag for interviewers.', time:'45 min', space:'N/A', count:10, lc:'https://www.pramp.com/', difficulty:'medium' },
+      { id:'mock-rev', name:'Final Revision Sprint', idea:'Last 7 days: only revise. No new topics. Solve 5–8 favorites per day.', trick:'Focus on problems you previously struggled with. Pattern recognition recap.', mistake:'Learning new topics in last week — consolidate, don\'t expand.', time:'7 days', space:'N/A', count:50, lc:'https://leetcode.com/problemset/all/', difficulty:'medium' },
+    ]
+  }
+];
+
+// Monthly grouping
+const MONTH_MAP = { 1: [], 2: [], 3: [] };
+TOPICS.forEach(t => MONTH_MAP[t.month].push(t));
+
+// State
+let state = {
+  topicChecks: {},  // topicId -> bool (topic-level)
+  subChecks: {},    // subId -> bool
+  streak: 0,
+  lastDate: '',
+  questions: 0,
+  notes: '',
+  goalChecks: {},
+  qTodayAdded: false,
+};
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('dsa_roadmap_state');
+    if (s) state = { ...state, ...JSON.parse(s) };
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('dsa_roadmap_state', JSON.stringify(state));
+}
+
+// ==========================================
+// RENDER TOPICS
+// ==========================================
+function renderTopics(filter='all', search='') {
+  const container = document.getElementById('topics-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const filteredTopics = TOPICS.filter(t => {
+    if (search) {
+      const hay = (t.name + ' ' + t.subtopics.map(s=>s.name+s.idea).join(' ')).toLowerCase();
+      if (!hay.includes(search.toLowerCase())) return false;
+    }
+    if (filter === 'must' && t.priority !== 'must') return false;
+    if (filter === 'completed') {
+      const pct = topicCompletion(t);
+      if (pct < 100) return false;
+    }
+    if (filter === 'pending') {
+      const pct = topicCompletion(t);
+      if (pct >= 100) return false;
+    }
+    return true;
+  });
+
+  // Group by month
+  const byMonth = {1:[],2:[],3:[]};
+  filteredTopics.forEach(t => byMonth[t.month].push(t));
+
+  [1,2,3].forEach(m => {
+    if (byMonth[m].length === 0) return;
+    const mDiv = document.createElement('div');
+    mDiv.style = 'grid-column:1/-1;';
+    mDiv.innerHTML = `<div class="section-header reveal" id="month${m}">
+      <div class="section-month">📅 Month ${m}</div>
+      <h2 class="section-title">${m===1?'Foundations & Core Patterns':m===2?'Trees, Graphs & Revision':'DP, Mock & Final Prep'}</h2>
+      <div class="month-progress-bar"><div class="month-progress-fill" id="m${m}-fill" style="width:${monthCompletion(m)}%;background:${m===1?'linear-gradient(90deg,var(--neon),var(--neon2))':m===2?'linear-gradient(90deg,var(--neon3),#059669)':'linear-gradient(90deg,var(--neon4),#db2777)'}"></div></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:6px"><span id="m${m}-pct">${monthCompletion(m)}%</span> complete</div>
+    </div>`;
+    container.appendChild(mDiv);
+
+    // Month checkpoint
+    const cp = document.createElement('div');
+    cp.style = 'grid-column:1/-1;';
+    const cpTexts = {
+      1:'By end of Month 1, you should be able to solve any Medium array, string, stack, or binary search problem. This covers ~60% of FAANG phone screens.',
+      2:'By end of Month 2, you should confidently traverse any tree/graph, detect cycles, and apply BFS/DFS to grid problems. Covers another ~25% of interviews.',
+      3:'By end of Month 3, you should recognize DP patterns by sight, handle OAs with confidence, and be interview-ready at FAANG and strong startups.'
+    };
+    cp.innerHTML = `<div class="checkpoint-card"><div class="checkpoint-title">🎯 Month ${m} Milestone</div><div class="checkpoint-text">${cpTexts[m]}</div></div>`;
+    container.appendChild(cp);
+
+    byMonth[m].forEach(t => {
+      const card = buildTopicCard(t);
+      container.appendChild(card);
+    });
+  });
+
+  observeReveal();
+}
+
+function buildTopicCard(t) {
+  const card = document.createElement('div');
+  card.className = 'topic-card reveal' + (state.topicChecks[t.id] ? ' completed' : '');
+  card.id = t.id;
+  card.dataset.topicId = t.id;
+  card.dataset.month = t.month;
+
+  const pct = topicCompletion(t);
+  const freqDots = Array.from({length:5},(_, i)=>`<div class="freq-dot${i<t.freq?' on':''}"></div>`).join('');
+  const priorityBadge = t.priority === 'must' ? 'badge-must' : t.priority === 'important' ? 'badge-imp' : 'badge-opt';
+  const priorityLabel = t.priority === 'must' ? 'MUST DO' : t.priority === 'important' ? 'IMPORTANT' : 'OPTIONAL';
+  const diffClass = t.difficulty === 'easy' ? 'badge-easy' : t.difficulty === 'hard' ? 'badge-hard' : 'badge-med';
+
+  card.innerHTML = `
+    <div class="topic-card-header" onclick="toggleCard('${t.id}')">
+      <div class="topic-check${state.topicChecks[t.id]?' checked':''}" onclick="event.stopPropagation();toggleTopic('${t.id}')"></div>
+      <div class="topic-info">
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-badges">
+          <span class="badge ${priorityBadge}">${priorityLabel}</span>
+          <span class="badge ${diffClass}">${t.difficulty}</span>
+          <span class="badge" style="background:rgba(100,116,139,0.15);color:var(--muted2);border:1px solid rgba(100,116,139,0.2)">~${t.qCount} problems</span>
+        </div>
+      </div>
+      <div class="topic-meta">
+        <div class="freq-dots">${freqDots}</div>
+        <div class="topic-duration">${t.duration}</div>
+        <div class="expand-btn">▾</div>
+      </div>
+    </div>
+    <div class="topic-prog-row">
+      <div class="topic-prog-track"><div class="topic-prog-fill" id="prog-${t.id}" style="width:${pct}%"></div></div>
+      <div class="topic-prog-pct" id="pct-${t.id}">${pct}%</div>
+    </div>
+    <div class="subtopics" id="subs-${t.id}">
+      ${t.subtopics.map(s => buildSubtopic(s)).join('')}
+    </div>
+  `;
+  return card;
+}
+
+function buildSubtopic(s) {
+  const diffClass = s.difficulty === 'easy' ? 'badge-easy' : s.difficulty === 'hard' ? 'badge-hard' : 'badge-med';
+  return `
+    <div class="subtopic-item" id="sub-item-${s.id}">
+      <div class="sub-check${state.subChecks[s.id]?' checked':''}" onclick="toggleSub('${s.id}')"></div>
+      <div class="sub-content">
+        <div class="sub-name">${s.name}</div>
+        <div class="sub-idea">${s.idea}</div>
+        <div class="sub-tags">
+          <span class="badge ${diffClass}">${s.difficulty}</span>
+          <span class="badge" style="background:rgba(100,116,139,0.1);color:var(--muted2);border:1px solid rgba(100,116,139,0.15)">~${s.time}</span>
+          <span class="badge" style="background:rgba(100,116,139,0.1);color:var(--muted2);border:1px solid rgba(100,116,139,0.15)">Space: ${s.space}</span>
+        </div>
+        <div class="sub-meta">💡 ${s.trick}</div>
+        <div class="sub-meta" style="margin-top:3px;color:var(--neon4);font-size:10px;">⚠ Common mistake: ${s.mistake}</div>
+        <div class="sub-actions">
+          <span class="sub-meta">Practice: ${s.count} problems</span>
+          <a class="lc-link" href="${s.lc}" target="_blank">→ LeetCode</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==========================================
+// INTERACTIONS
+// ==========================================
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.toggle('open');
+}
+
+function toggleTopic(id) {
+  state.topicChecks[id] = !state.topicChecks[id];
+  saveState();
+  refreshTopicUI(id);
+  updateStats();
+}
+
+function toggleSub(id) {
+  state.subChecks[id] = !state.subChecks[id];
+  saveState();
+  const el = document.querySelector(`[onclick="toggleSub('${id}')"]`);
+  if (el) el.classList.toggle('checked', state.subChecks[id]);
+  // Find parent topic
+  TOPICS.forEach(t => {
+    if (t.subtopics.find(s => s.id === id)) {
+      refreshTopicUI(t.id);
+    }
+  });
+  updateStats();
+}
+
+function refreshTopicUI(topicId) {
+  const topic = TOPICS.find(t => t.id === topicId);
+  if (!topic) return;
+  const pct = topicCompletion(topic);
+  const fill = document.getElementById(`prog-${topicId}`);
+  const pctEl = document.getElementById(`pct-${topicId}`);
+  if (fill) fill.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+
+  const check = document.querySelector(`[data-topic-id="${topicId}"] .topic-check`);
+  if (check) check.classList.toggle('checked', !!state.topicChecks[topicId]);
+
+  const sbEl = document.getElementById(`sb-${topicId}`);
+  if (sbEl) sbEl.textContent = pct + '%';
+}
+
+function topicCompletion(t) {
+  const done = t.subtopics.filter(s => state.subChecks[s.id]).length;
+  return Math.round((done / t.subtopics.length) * 100);
+}
+
+function monthCompletion(m) {
+  const topics = TOPICS.filter(t => t.month === m);
+  const allSubs = topics.flatMap(t => t.subtopics);
+  const done = allSubs.filter(s => state.subChecks[s.id]).length;
+  return allSubs.length > 0 ? Math.round((done / allSubs.length) * 100) : 0;
+}
+
+function overallCompletion() {
+  const allSubs = TOPICS.flatMap(t => t.subtopics);
+  const done = allSubs.filter(s => state.subChecks[s.id]).length;
+  return allSubs.length > 0 ? Math.round((done / allSubs.length) * 100) : 0;
+}
+
+function updateStats() {
+  const overall = overallCompletion();
+  const topicsDone = TOPICS.filter(t => topicCompletion(t) === 100).length;
+  const totalSubs = TOPICS.flatMap(t=>t.subtopics).length;
+  const doneSubs = TOPICS.flatMap(t=>t.subtopics).filter(s=>state.subChecks[s.id]).length;
+
+  document.getElementById('stat-done').textContent = topicsDone;
+  document.getElementById('stat-total').textContent = TOPICS.length;
+  document.getElementById('stat-qs').textContent = state.questions || 0;
+  document.getElementById('stat-streak').textContent = state.streak || 0;
+  document.getElementById('streak-display').textContent = state.streak || 0;
+
+  const remaining = Math.ceil((1 - overall/100) * 90);
+  document.getElementById('stat-remaining').textContent = remaining + 'd';
+
+  // Sidebar
+  document.getElementById('sb-overall').textContent = overall + '%';
+  document.getElementById('sidebar-pct').textContent = overall + '%';
+  document.getElementById('sidebar-fill').style.width = overall + '%';
+
+  // Month %
+  [1,2,3].forEach(m => {
+    const pct = monthCompletion(m);
+    const fill = document.getElementById(`m${m}-fill`);
+    const pctEl = document.getElementById(`m${m}-pct`);
+    if (fill) fill.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    const aEl = document.getElementById(`a-m${m}`);
+    if (aEl) aEl.textContent = pct + '%';
+  });
+  const aOverall = document.getElementById('a-overall');
+  if (aOverall) aOverall.textContent = overall + '%';
+
+  // Readiness
+  updateReadiness(overall);
+
+  // Analytics
+  updateAnalytics(overall, topicsDone);
+
+  // Next up
+  updateNextUp();
+
+  // Topic bars
+  updateTopicBars();
+
+  // Weak recs
+  updateWeakRecs();
+
+  // Radar
+  drawRadar();
+}
+
+function updateReadiness(pct) {
+  const levels = ['Beginner', 'Learning', 'Comfortable', 'Interview Ready', 'Strong Candidate'];
+  const idx = pct < 20 ? 0 : pct < 40 ? 1 : pct < 65 ? 2 : pct < 85 ? 3 : 4;
+  const levelEl = document.getElementById('readiness-level');
+  const colors = ['#64748b','#fb923c','#f472b6','var(--neon2)','var(--neon3)'];
+  if (levelEl) { levelEl.textContent = levels[idx]; levelEl.style.color = colors[idx]; }
+
+  const steps = document.querySelectorAll('#readiness-steps .r-step');
+  steps.forEach((s, i) => s.classList.toggle('filled', i <= idx));
+}
+
+function updateNextUp() {
+  const el = document.getElementById('next-up-topic');
+  if (!el) return;
+  for (const t of TOPICS) {
+    for (const s of t.subtopics) {
+      if (!state.subChecks[s.id]) {
+        el.textContent = `${t.name} → ${s.name}`;
+        return;
+      }
+    }
+  }
+  el.textContent = '🎉 Roadmap Complete! Start mock interviews.';
+}
+
+function updateTopicBars() {
+  const container = document.getElementById('topic-bars');
+  if (!container) return;
+  container.innerHTML = TOPICS.map(t => {
+    const pct = topicCompletion(t);
+    const color = t.month===1?'var(--neon)':t.month===2?'var(--neon3)':'var(--neon4)';
+    return `<div style="margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+      <div style="min-width:140px;font-size:12px;color:var(--muted2)">${t.name}</div>
+      <div style="flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden">
+        <div style="width:${pct}%;height:100%;background:${color};border-radius:2px;transition:width 0.5s"></div>
+      </div>
+      <div style="min-width:32px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-align:right">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+function updateWeakRecs() {
+  const container = document.getElementById('weak-recommendations');
+  if (!container) return;
+  const weak = TOPICS.filter(t => {
+    const pct = topicCompletion(t);
+    return pct > 0 && pct < 60;
+  }).slice(0, 4);
+  if (weak.length === 0) {
+    container.innerHTML = '<span style="color:var(--muted)">Complete some topics to see recommendations.</span>';
+    return;
+  }
+  container.innerHTML = weak.map(t => {
+    const pct = topicCompletion(t);
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border2)">
+      <span style="font-size:13px;font-weight:600;min-width:140px">${t.name}</span>
+      <span style="font-size:11px;color:var(--neon4)">⚠ ${pct}% done</span>
+      <span style="font-size:11px;color:var(--muted2)">→ Needs more practice</span>
+    </div>`;
+  }).join('');
+}
+
+function updateAnalytics(overall, topicsDone) {
+  // Sidebar topic progress mini indicators
+  TOPICS.forEach(t => {
+    const pct = topicCompletion(t);
+    const sbEl = document.getElementById(`sb-${t.id}`);
+    if (sbEl) sbEl.textContent = pct + '%';
+  });
+}
+
+// ==========================================
+// RADAR CHART
+// ==========================================
+function drawRadar() {
+  const canvas = document.getElementById('radarCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const categories = [
+    { label: 'Arrays/Strings', topics: ['arrays','strings','hashing','sw','tp'] },
+    { label: 'Binary Search', topics: ['bsearch','sorting'] },
+    { label: 'Stack/Queue/Heap', topics: ['stack','queue','heap'] },
+    { label: 'Trees/BST', topics: ['trees','bst'] },
+    { label: 'Graphs', topics: ['graphs'] },
+    { label: 'Dynamic Prog.', topics: ['dp'] },
+  ];
+
+  const values = categories.map(c => {
+    const topics = TOPICS.filter(t => c.topics.includes(t.id));
+    const allSubs = topics.flatMap(t => t.subtopics);
+    if (allSubs.length === 0) return 0;
+    return allSubs.filter(s => state.subChecks[s.id]).length / allSubs.length;
+  });
+
+  const cx = W/2, cy = H/2, r = Math.min(W,H)/2 - 40;
+  const n = categories.length;
+  const angle = (i) => (Math.PI * 2 * i / n) - Math.PI/2;
+
+  // Grid
+  [0.2,0.4,0.6,0.8,1].forEach(frac => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const x = cx + Math.cos(angle(i)) * r * frac;
+      const y = cy + Math.sin(angle(i)) * r * frac;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(99,102,241,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Axes
+  for (let i = 0; i < n; i++) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(angle(i)) * r, cy + Math.sin(angle(i)) * r);
+    ctx.strokeStyle = 'rgba(99,102,241,0.2)';
+    ctx.stroke();
+  }
+
+  // Data
+  ctx.beginPath();
+  values.forEach((v, i) => {
+    const x = cx + Math.cos(angle(i)) * r * v;
+    const y = cy + Math.sin(angle(i)) * r * v;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(99,102,241,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = '#6366f1';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Labels
+  ctx.font = '10px IBM Plex Mono, monospace';
+  ctx.fillStyle = '#94a3b8';
+  ctx.textAlign = 'center';
+  categories.forEach((c, i) => {
+    const lx = cx + Math.cos(angle(i)) * (r + 22);
+    const ly = cy + Math.sin(angle(i)) * (r + 22);
+    ctx.fillText(c.label, lx, ly);
+  });
+}
+
+// ==========================================
+// HEATMAP
+// ==========================================
+function buildHeatmap() {
+  const container = document.getElementById('heatmap');
+  if (!container) return;
+  container.innerHTML = '';
+  const heatData = JSON.parse(localStorage.getItem('dsa_heatmap') || '{}');
+  const today = new Date();
+  for (let i = 83; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    const cell = document.createElement('div');
+    const val = heatData[key] || 0;
+    cell.className = 'heat-cell' + (val >= 6 ? ' h4' : val >= 4 ? ' h3' : val >= 2 ? ' h2' : val >= 1 ? ' h1' : '');
+    cell.title = key + ': ' + val + ' hrs';
+    container.appendChild(cell);
+  }
+}
+
+// ==========================================
+// POMODORO
+// ==========================================
+let pomoTimer = null, pomoSeconds = 25*60, pomoRunning = false, pomoSessions = 0;
+function pomodoroTick() {
+  if (pomoSeconds <= 0) {
+    clearInterval(pomoTimer);
+    pomoRunning = false;
+    pomoSessions++;
+    document.getElementById('pomo-session-label').textContent = `Session ${Math.ceil(pomoSessions/2)} · ${pomoSessions%2===0?'Focus':'Break'}`;
+    document.getElementById('pomo-start-btn').textContent = '▶ Start';
+    // Update heatmap
+    const today = new Date().toISOString().split('T')[0];
+    const heat = JSON.parse(localStorage.getItem('dsa_heatmap') || '{}');
+    heat[today] = (heat[today] || 0) + 0.5;
+    localStorage.setItem('dsa_heatmap', JSON.stringify(heat));
+    buildHeatmap();
+    return;
+  }
+  pomoSeconds--;
+  updatePomoDisplay();
+}
+function updatePomoDisplay() {
+  const m = Math.floor(pomoSeconds/60), s = pomoSeconds%60;
+  document.getElementById('pomo-display').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function pomodoroToggle() {
+  if (pomoRunning) {
+    clearInterval(pomoTimer);
+    pomoRunning = false;
+    document.getElementById('pomo-start-btn').textContent = '▶ Start';
+  } else {
+    pomoRunning = true;
+    pomoTimer = setInterval(pomodoroTick, 1000);
+    document.getElementById('pomo-start-btn').textContent = '⏸ Pause';
+  }
+}
+function pomodoroReset() {
+  clearInterval(pomoTimer); pomoRunning = false;
+  document.getElementById('pomo-start-btn').textContent = '▶ Start';
+  pomoSeconds = 25*60; updatePomoDisplay();
+}
+function pomodoroSkip() { pomoSeconds = 0; pomodoroTick(); }
+function setPomoMode(mins, label) {
+  clearInterval(pomoTimer); pomoRunning = false;
+  document.getElementById('pomo-start-btn').textContent = '▶ Start';
+  pomoSeconds = mins*60;
+  document.getElementById('pomo-session-label').textContent = `${label}`;
+  updatePomoDisplay();
+}
+
+// ==========================================
+// TABS
+// ==========================================
+let currentTab = 'dashboard';
+function setTab(name) {
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('tab-' + name);
+  if (el) el.classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const idx = ['dashboard','analytics','productivity','resources'].indexOf(name);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  currentTab = name;
+  document.getElementById('search-row').style.display = name === 'dashboard' ? 'flex' : 'none';
+  if (name === 'analytics') { drawRadar(); buildHeatmap(); }
+}
+
+// ==========================================
+// FILTERS
+// ==========================================
+let currentFilter = 'all';
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTopics(currentFilter, document.getElementById('searchInput').value);
+}
+
+function filterTopics() {
+  renderTopics(currentFilter, document.getElementById('searchInput').value);
+}
+
+function expandAll() {
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.add('open'));
+}
+function collapseAll() {
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('open'));
+}
+
+// ==========================================
+// SIDEBAR SCROLL DETECTION
+// ==========================================
+function scrollTo(selector) {
+  const el = document.querySelector(selector);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ==========================================
+// DAILY GOALS
+// ==========================================
+function toggleGoal(el) {
+  el.classList.toggle('checked');
+  const text = el.nextElementSibling;
+  if (text) text.classList.toggle('done', el.classList.contains('checked'));
+}
+
+// ==========================================
+// STREAK
+// ==========================================
+function incrementStreak() {
+  const today = new Date().toDateString();
+  if (state.lastDate === today) return;
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  if (state.lastDate === yesterday.toDateString()) {
+    state.streak = (state.streak || 0) + 1;
+  } else {
+    state.streak = 1;
+  }
+  state.lastDate = today;
+  saveState();
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('streak-display').textContent = state.streak;
+  // Update heatmap
+  const heat = JSON.parse(localStorage.getItem('dsa_heatmap') || '{}');
+  const todayKey = new Date().toISOString().split('T')[0];
+  heat[todayKey] = Math.min((heat[todayKey]||0)+3, 6);
+  localStorage.setItem('dsa_heatmap', JSON.stringify(heat));
+}
+
+// ==========================================
+// QUESTIONS
+// ==========================================
+function updateQCount() {
+  const val = parseInt(document.getElementById('q-today').value) || 0;
+  state.questions = (state.questions || 0) + val;
+  document.getElementById('q-total-display').textContent = state.questions;
+  document.getElementById('stat-qs').textContent = state.questions;
+  saveState();
+}
+
+// ==========================================
+// NOTES
+// ==========================================
+function saveNotes() {
+  state.notes = document.getElementById('notes-area').value;
+  saveState();
+}
+
+// ==========================================
+// SCROLL REVEAL
+// ==========================================
+function observeReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+// ==========================================
+// BACK TO TOP
+// ==========================================
+window.addEventListener('scroll', () => {
+  const btt = document.getElementById('btt');
+  btt.style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+// ==========================================
+// MOBILE SIDEBAR
+// ==========================================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ==========================================
+// KEYBOARD SHORTCUTS
+// ==========================================
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
+    const search = document.getElementById('searchInput');
+    if (document.activeElement !== search) { e.preventDefault(); search.focus(); }
+  }
+  if (e.key === 'Escape') { document.getElementById('searchInput').blur(); }
+});
+
+// ==========================================
+// QUOTES
+// ==========================================
+const QUOTES = [
+  '"The expert in anything was once a beginner. Every Medium LeetCode you solve today builds the FAANG muscle of tomorrow."',
+  '"Don\'t memorize solutions. Recognize patterns. The goal is pattern fluency, not code memorization."',
+  '"Consistency over intensity. 4 focused hours beats 10 chaotic ones. Protect your study time."',
+  '"Two sum teaches you hashing. Valid parentheses teaches you stacks. Every problem teaches a transferable pattern."',
+  '"There is no shortcut to pattern recognition. But there is a shortcut to shortcuts: study smart, not hard."',
+  '"Amazon, Google, and Microsoft aren\'t testing your CS knowledge. They\'re testing your problem-solving process."',
+  '"Code the brute force first. Always. Then optimize. Interviewers want to see your thinking."',
+];
+
+function cycleQuote() {
+  const el = document.getElementById('quote-text');
+  if (el) {
+    el.style.opacity = 0;
+    setTimeout(() => {
+      el.textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      el.style.opacity = 1;
+    }, 300);
+  }
+}
+setInterval(cycleQuote, 15000);
+
+// ==========================================
+// INIT
+// ==========================================
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderTopics();
+  updateStats();
+  buildHeatmap();
+
+  // Restore notes
+  if (state.notes) {
+    const na = document.getElementById('notes-area');
+    if (na) na.value = state.notes;
+  }
+
+  // Sidebar topic pcts
+  TOPICS.forEach(t => {
+    const pct = topicCompletion(t);
+    const sbEl = document.getElementById(`sb-${t.id}`);
+    if (sbEl) sbEl.textContent = pct + '%';
+  });
+
+  observeReveal();
+
+  // Remove loader
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    if (loader) {
+      loader.classList.add('fade');
+      setTimeout(() => loader.remove(), 700);
+    }
+  }, 1500);
+});
+</script>
+</body>
+</html>
